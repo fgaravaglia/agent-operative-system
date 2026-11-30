@@ -8,6 +8,7 @@ Two logs, two different jobs:
 | :-- | :-- | :-- | :-- |
 | **Daily log** | `logs/YYYY-MM-DD.log` | *What happened, when?* | Technical audit trail, plan, activities, end-of-day summary. Machine-greppable |
 | **Area log** | `[area]/log.md`, `[area]/projects/[project]/log.md`, root `log.md` | *What did the knowledge base gain?* | Knowledge Graph operations, readable by a human |
+| **Sub-agent job & queue log** | logs/jobs.jsonl` | *What requests are queued/approved, what did agents run, and with what usage?* | JSON Lines (append-only). Written by Dashboard/Owner (queue) and sub-agents (runs). Standard in `00_Resources/howto-logging-jobs.md` |
 
 Do not duplicate content between them. The daily log carries counts and paths; the area log carries the narrative.
 
@@ -91,12 +92,15 @@ Exact strings, as the commands emit them. `<...>` are placeholders.
 | `SESSION` / INFO | `decompose: generated <relative-path> ref=<ref> steps=<n> new_agents_proposed=<n>` | `/decompose` |
 | `SESSION` / INFO | `decompose: agent created <relative-path>` | `/decompose` |
 | `SESSION` / INFO | `decompose: agents created=<n> skipped=<n> from <relative-path>` | `/decompose` |
-| `SESSION` / INFO | `skills: created <relative-path> plugin=<plugin | standalone>` |  |
-| `SESSION` / INFO | `skills: updated <relative-path> plugin=<plugin | standalone>` | |
-| `SESSION` / INFO | `skills: moved <old-path> -> <new-path> plugin=<plugin | standalone>` | |
-| `SESSION` / INFO | `skills: removed <relative-path> plugin=<plugin | standalone>` | |
+| `SESSION` / INFO | `skills: created <relative-path> plugin=<plugin>` | standalone>` | |
+| `SESSION` / INFO | `skills: updated <relative-path> plugin=<plugin>` | standalone>` | |
+| `SESSION` / INFO | `skills: moved <old-path> -> <new-path> plugin=<plugin>` | standalone>` | |
+| `SESSION` / INFO | `skills: removed <relative-path> plugin=<plugin>` | standalone>` | |
 | `SESSION` / INFO | `plugins: created | updated | renamed | removed <relative-path>` | |
 | `SESSION` / INFO | `plugins: index synced <relative-path> changes=<n>` | |
+| `SESSION` / INFO | `agent-os: queue request created req=<req-id> agent=<agent-id>` | Dashboard / Owner |
+| `SESSION` / INFO | `agent-os: queue request <approved | rejected> req=<req-id>` | Dashboard / Owner |
+| `SESSION` / INFO | `agent-os: queue picked_up req=<req-id> run=<run-id>` | Sub-agent (agt-*.md) |
 | `ERROR-EVENT` / ERROR | `<command>: <what failed> <path or id>` | any command |
 
 **Convention for new lines**: a new `SESSION` message starts with `<command>:` (like `sync:` or `compile:`). The lines without a prefix in the table are legacy and keep their exact wording because other commands search for them.
@@ -187,9 +191,10 @@ Each entry is a heading plus bullets, **appended at the end** of the file. Date 
 
 ---
 
-## 3. Not covered here
-- `logs/jobs.jsonl` (job log of the sub-agents, if in use) follows the sub-agent standard, not this file. It is a different format (JSONL) and it must not be mixed into the daily log.
-- Logs of the Knowledge Graph content itself live in `04_Wiki/` (frontmatter `created` / `updated`), not in `log.md`.
+#### 3. Not covered here
+
+* **Sub-agent job & queue log (`logs/jobs.jsonl`)**: Single append-only JSONL stream tracking both queued requests (`pending_approval` -> `approved`/`rejected`) and execution runs (`started` -> `ask` -> `finished`/`failed`/`skipped`). Follow the standard defined in [howto-job-logging.md](./howto-logging-jobs.md), not this file. Never mix JSONL lines into `logs/YYYY-MM-DD.log`.
+- **Knowledge Graph content logs**: Live in `04_Wiki/` frontmatter (`created` / `updated`), not in `log.md`.
 
 ---
 

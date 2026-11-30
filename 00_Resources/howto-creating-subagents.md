@@ -77,7 +77,6 @@ Se la logica cambia, si tocca un solo file (il workflow), non due. Le sezioni "W
 ---
 name: agt-nome-agente
 description: Una riga — cosa fa e quando si attiva.
-model: [modello da usare, se configurabile]
 tools:
   - lista dei tool/MCP che può invocare
   - es. notion-mcp
@@ -90,7 +89,10 @@ tools:
 - title: [Nome leggibile]
 - icon: [emoji]
 - tags: [area, tipo-di-lavoro, tool-principale]
- 
+- tools:
+  - lista dei tool/MCP che può invocare
+  - es. notion-mcp
+
 ## Ruolo
 Una frase: chi è e per cosa è competente.
  
@@ -108,6 +110,7 @@ Questo file non la ripete.
 ## Permessi e limiti
 ### In autonomia
 - Cosa può fare senza chiedere (default: sola lettura).
+
 ### Richiede [ASK] esplicito
 - Cosa richiede approvazione prima di procedere (es. scritture esterne, pubblicazioni).
  
@@ -118,7 +121,8 @@ Questo file non la ripete.
 Dove salva i risultati (es. `02_outputs/[area]/...`) e in che formato.
  
 ## Logging
-Segue lo standard di job log dei sub-agent (`logs/jobs.jsonl`), non il daily log.
+Segue lo standard di job log dei sub-agent (`logs/jobs.jsonl`), non il daily log. fai riferimento alle istruzioni in '00_Resources\howto-logging-jobs.md'.
+
 ```
 
 ---
