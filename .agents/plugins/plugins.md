@@ -1,6 +1,6 @@
 # Plugins
 
-Last updated: 2026-11-21
+Last updated: 2026-12-02
 
 Indice dei plugin e delle relative skill presenti nel workspace. Le fonti di verità sono i file `plugin.json` e `SKILL.md`.
 
@@ -30,6 +30,11 @@ Indice dei plugin e delle relative skill presenti nel workspace. Le fonti di ver
 | Skill | Quando si attiva | Percorso |
 | :-- | :-- | :-- |
 | **diagram-marmaid** | Generazione di diagrammi Mermaid (flowchart di processo, swimlane, sequence, state, ER, architetture) | [SKILL.md](./enterprise-architect/skills/diagram-marmaid/SKILL.md) |
+| **eas-arch-doc-generator** | Generazione e revisione di documentazione architetturale (C4 Model, 4+1 Views, Arc42) | [SKILL.md](./enterprise-architect/skills/eas-arch-doc-generator/SKILL.md) |
+| **eas-architecture-decision** | Valutazione opzioni tecnologiche, ADR, trade-off, build vs buy e gestione debito tecnico | [SKILL.md](./enterprise-architect/skills/eas-architecture-decision/SKILL.md) |
+| **eas-architecture-review** | Architecture review evidence-based (design, production-readiness, migrazione) con verdetto e finding prioritizzati | [SKILL.md](./enterprise-architect/skills/eas-architecture-review/SKILL.md) |
+| **eas-cloud-migration** | Strategia cloud migration portfolio-wide (6R, wave, TCO/FinOps, CCoE, risk register) | [SKILL.md](./enterprise-architect/skills/eas-cloud-migration/SKILL.md) |
+| **eas-tech-assessment** | Assessment e comparazione multi-dimensionale di tecnologie, database, cloud provider e pattern | [SKILL.md](./enterprise-architect/skills/eas-tech-assessment/SKILL.md) |
 
 ---
 
@@ -59,6 +64,7 @@ Indice dei plugin e delle relative skill presenti nel workspace. Le fonti di ver
 
 | Skill | Quando si attiva | Percorso |
 | :-- | :-- | :-- |
+| **brief** | Creazione di brief markdown su singola pagina (A4) da thread email lunghi, documenti/normative, trascrizioni o report | [SKILL.md](./productivity/skills/brief/SKILL.md) |
 | **deep-research** | Ricerca approfondita sequenziale in 3 fasi (scoping, ricerca, report) basata su fonti verificabili | [SKILL.md](./productivity/skills/deep-research/SKILL.md) |
 | **email-assistant** | Scrittura, riscrittura e ottimizzazione di email professionali e persuasive | [SKILL.md](./productivity/skills/email-assistant/SKILL.md) |
 | **executive-summary** | Scrittura di executive summary d'impatto per board, contesti aziendali e decision maker C-level | [SKILL.md](./productivity/skills/executive-summary/SKILL.md) |
@@ -74,6 +80,7 @@ Skill situate nella cartella `.agents/skills/`, indipendenti da specifici plugin
 
 | Skill | Quando si attiva | Percorso |
 | :-- | :-- | :-- |
+| **boardroom-light** | Board decisionale simulato (4 seat, 3 round: Musk Devil's Advocate + 3 lenti) con scoring pesato, verdetto e board-report | [SKILL.md](../skills/boardroom-light/SKILL.md) |
 | **fanta-advisor** | Consulenza, aste, rose, formazioni e statistiche per il fantacalcio sui dati locali di fantacalcio.it | [SKILL.md](../skills/fanta-advisor/SKILL.md) |
 | **presentation-outline-generator** | Generazione di outline strutturati per presentazioni consulting-grade con framework SCQA | [SKILL.md](../skills/presentation-outline-generator/SKILL.md) |
 | **product-comparison** | Consulenza agli acquisti con confronto ponderato tra 3-5 modelli e report HTML esplorabile | [SKILL.md](../skills/product-comparison/SKILL.md) |

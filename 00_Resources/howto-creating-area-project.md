@@ -6,7 +6,12 @@ follow these rules to create new area or project.
 When asked to create an area, create a root subfolder in `kebab-case` with:
 
 1. `AGENTS.md` (Identity, Resources, Workflow, Editorial Rules).
-2. `MEMORY.md` (Header, Contacts, Key Decisions, `## ⚡ Now`, `## 🧵 Open Threads`, `## 🧵 Open Questions`).
+2. `MEMORY.md` (Transient operational memory only — durable person/entity profiles belong in `04_Wiki/entities/`):
+   * `# Memory — [Area Name]`
+   * `## 👥 Quick Contacts` (max 1 line per person: `Nome Cognome — Ruolo/Contatto operativo (vedi [[nome-cognome]] se in Wiki)`)
+   * `## ⚡ Now` (current focus and active status)
+   * `## ⚡ Key Decisions` (`- DECISION: ... (YYYY-MM-DD)`)
+   * `## 🧵 Open Threads / Questions` (pending follow-ups and transient facts: `- FACT: ... (YYYY-MM-DD)`)
 3. `[area-name]-resources/` (empty folder).
 4. `projects/` and `archive/projects/` (empty folders).
 5. `04_Wiki/dashboards/[area-name].md` (stub with Entità, Concetti, Sintesi) and link it in `04_Wiki/index.md`.

@@ -12,6 +12,14 @@ Two logs, two different jobs:
 
 Do not duplicate content between them. The daily log carries counts and paths; the area log carries the narrative.
 
+## Regola Anti-Rumore (Cosa NON loggare)
+
+Per mantenere `logs/YYYY-MM-DD.log` e `[area]/log.md` leggibili e veloci da parsare per `/weekly-review` e `/monthly-summary`:
+
+* **Nessun log per operazioni read-only** (`/consultation`, `/plan` prima dell'approvazione, letture di contesto).
+* **Nessun doppio log per i singoli task**: durante `/daily-sync`, registra un'unica riga riepilogativa di batch (`sync: ...`) invece di una riga per ogni singolo task o riga di `MEMORY.md` elaborata (a meno di errori).
+* **Area `log.md` solo per conoscenza e query**: `[area]/log.md` registra esclusivamente `ingest`, `query` (se salvata nella Wiki) e `lint` d'area. Non duplicare qui gli eventi di `/daily-sync`.
+
 ---
 
 ## 1. Daily Log (`logs/YYYY-MM-DD.log`)
@@ -165,14 +173,6 @@ Each entry is a heading plus bullets, **appended at the end** of the file. Date 
 
 ## [YYYY-MM-DD] query | <Question asked>
 - Filed to: <relative-path of the Wiki article>   (or: not filed, exploratory query)
-
-## [YYYY-MM-DD] sync | Daily sync
-- Tasks created: <n>
-- Memory entries: <n>
-- Activities logged: <n>
-- Resources: ingested <n>, reading list <n>
-- Meetings processed: <titles>
-- Files touched: <relative-paths>
 
 ## [YYYY-MM-DD] lint | Health check
 - Scope: full | standard | area:<slug>

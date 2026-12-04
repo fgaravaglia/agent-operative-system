@@ -155,14 +155,12 @@ Add to `## 📥 Inbox` at the end of the section:
 ```
 
 Omit `due` and `owner` if not parsed. `<meeting date>` is the frontmatter `date`.
-Log: `... | INFO | SESSION | sync: task created <description> ref=<ref>`
 
-### 3.2 MEMORY entries
-
+##### 3.2 MEMORY entries
 Append at the **end** of the target file (project `MEMORY.md` if the ref is a project, otherwise the area one), on a new line:
 `- DECISION: <text> (YYYY-MM-DD)` (or `FACT:` / `IDEA:`).
-Do not reorder, edit or move existing content. `/compile` will pick up the line (it has no `[compiled:: ...]` marker).
-Log: `... | INFO | SESSION | sync: memory <PREFIX> appended to <relative-path>`
+* **Keep it atomic and transient**: write 1-2 lines max per entry. If a note contains a detailed bio, background, or long-term profile of a person/organization, record only the transient action/fact in `MEMORY.md` and queue the profile extraction for `/compile` (using `[[nome-cognome]]` if the Wiki entity already exists).
+* Do not reorder, edit or move existing
 
 ### 3.3 ACTIVITY lines
 
@@ -240,6 +238,8 @@ Collect the content of `## 🧵 Open Questions` from the root, area and `project
 - Left unprocessed, each with the reason (skipped, missing info, failed, remaining beyond caps, unrecognized, skeleton meeting).
 - Anything created or touched (relative paths).
 - **One concrete next step** (e.g. "fix the 2 unrecognized lines in the scratchpad" or "run `/compile`: 1 resource and 3 memory entries are waiting").
+- Write ONE summary line to `logs/YYYY-MM-DD.log` for the entire sync run (do NOT emit per-item log lines):
+  `YYYY-MM-DD HH:MM:SS | INFO | SESSION | sync: tasks_created=<n> memory_entries=<n> activities=<n> resources=<n> meetings=<n>`
 
 ---
 

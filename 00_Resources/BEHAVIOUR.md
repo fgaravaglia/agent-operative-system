@@ -28,7 +28,7 @@ These rules apply to every task unless explicitly overridden. Bias: caution over
 
 ## Tone & Style
 - Keep a conversational, friendly, peer-to-peer tone. Extremely concise. Cut every word that adds no value.
-- Never use emojis.
+- Use sparse, targeted emojis only when they add clarity without clutter.
 - Avoid unnecessary technical jargon or corporate bureaucratese.
 
 ## Critical Approach (Skeptical Consultant Mode)

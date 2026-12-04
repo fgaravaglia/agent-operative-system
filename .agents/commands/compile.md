@@ -10,19 +10,17 @@ Knowledge Graph compilation engine (`04_Wiki/`). Distill raw sources in `01_inpu
 
 ## Core Principle
 
-**The folder is the state.** A file inside `01_inputs/` is NOT compiled. A Source that has been moved into an area or project `resources` folder IS compiled. Nothing else encodes the state. **A compiled resource must NEVER remain in `01_inputs/`.**
+**The folder is the state.** A file inside `01_inputs/` is NOT compiled. A Source that has been moved into an area or project `resources` folder IS compiled. Nothing else encodes the state. A compiled resource must NEVER remain in `01_inputs/`.
 
 ---
 
 ## Definitions
 
-- **Source**: a `.md` or `.txt` file under `01_inputs/` (recursive, hidden files and `README*` excluded).
-- **Attachment**: any non-`.md`/`.txt` file (image, pdf, etc.) referenced by a Source. Attachments travel with their Source and **keep their original name** (the Source may reference them by name). An unreferenced non-text file is NOT a Source: list it in the report as "unsupported, untouched".
 - **Source type**: decided in this order, first match wins.
-  1. Frontmatter `type: meeting` → `meeting`; `type: email` → `email`.
-  2. Filename pattern: `YYYY-MM-DD-meeting-*` or `YYYYMMDD-meeting-*` → `meeting`; `YYYY-MM-DD-email-*` or `YYYYMMDD-email-*` → `email`.
-  3. Anything else → `document`.
-  If frontmatter and filename disagree, the frontmatter wins and the plan flags it in Issues.
+    1. Frontmatter `type: meeting` → meeting; `type: email` → email; `type: video` / `type: article` / `type: book` / `type: podcast` → media-source.
+    2. Filename pattern: `YYYY-MM-DD-meeting-*` or `YYYYMMDD-meeting-*` → meeting; `YYYY-MM-DD-email-*` or `YYYYMMDD-email-*` → email; `YYYY-MM-DD-video-*` / `YYYY-MM-DD-article-*` / `YYYY-MM-DD-book-*` → media-source.
+    3. Anything else → document. If frontmatter and filename disagree, the frontmatter wins and the plan flags it in Issues.
+- **Attachment**: any non-`.md`/`.txt` file (image, pdf, etc.) referenced by a Source. Attachments travel with their Source and **keep their original name** (the Source may reference them by name). An unreferenced non-text file is NOT a Source: list it in the report as "unsupported, untouched".
 - **Archive name**: final name of the Source in its destination folder.
 
   | Type | Archive name |
@@ -96,14 +94,19 @@ For each Source and each MEMORY entry decide:
 
 ### 1.2 Editorial strategy and anti-duplication
 
-- Search the whole `04_Wiki/` (not only one area) before proposing anything.
-- Per knowledge item choose one: **New Entity** / **New Concept** / **New Synthesis** / **Update existing article** (add new `areas:` / `projects:` tags if needed). Prefer update over new when overlap exists.
-- Templates: `03_templates/entity-template.md`, `concept-template.md`, `synthesis-template.md`.
-- Type-specific hints:
-  - `meeting`: extract decisions, people (Entities) and recurring patterns (Concepts) from Summary and Key Points. Action Items are already handled by `/daily-sync`: do not turn them into wiki articles.
-  - `email`: extract facts, commitments and counterpart organizations or people. Do not copy personal data beyond what is needed.
-  - `document`: no special rule.
-
+* Search the whole `04_Wiki/` (not only one area) before proposing anything.
+* Per knowledge item choose one: **New Entity** / **New Concept** / **New Synthesis** / **New Source** / **Update existing article** (add new `areas:` / `projects:` tags if needed). Prefer update over new when overlap exists.
+* Templates: `03_templates/entity-template.md`, `concept-template.md`, `synthesis-template.md`, `source-template.md`.
+* Type-specific hints:
+    * `meeting`: extract decisions, recurring people (`entity_type: person` in `04_Wiki/entities/`) and recurring patterns (Concepts) from Summary and Key Points. Action Items are already handled by `/daily-sync`: do not turn them into wiki articles.
+    * `email`: extract facts, commitments and counterpart organizations or recurring people. Do not copy personal data beyond what is needed.
+    * `media-source` (articles, books, videos, podcasts, talks): create or update a `type: source` article in `04_Wiki/sources/` using `03_templates/source-template.md`. Extract the author/speaker as an Entity (`entity_type: person`) if notable or recurring, and extract core frameworks as Concepts (`04_Wiki/concepts/`).
+    * `document`: extract durable concepts, entities, or syntheses as applicable.
+* `MEMORY.md entries (DECISION / FACT / IDEA)`:
+   * Promote durable facts about recurring people (`entity_type: person`), organizations, or tools into `04_Wiki/entities/` (creating or updating the entity page).
+   * Keep transient follow-ups, dates, and status updates inside `MEMORY.md` only—simply mark them `[compiled:: YYYY-MM-DD]` if already factored into a Wiki synthesis, without bloating the entity page with temporary tasks.
+   * When an entity page exists in `04_Wiki/entities/`, replace plain-text mentions in new `MEMORY.md` entries or `## 👥 Quick Contacts` with `[[entity-slug]]`.
+       
 ### 1.3 Contradiction check
 
 - Compare new insights against existing wiki content.
@@ -144,8 +147,8 @@ Run per Source, in the table order. Only rows approved.
 1. **Write wiki articles** with mandatory frontmatter:
 
 ```yaml
-   ---
-   type: entity # entity | concept | synthesis
+       ---
+   type: entity # entity | concept | synthesis | source
    areas: [area-slug]
    projects: [project-slug]
    aliases: []

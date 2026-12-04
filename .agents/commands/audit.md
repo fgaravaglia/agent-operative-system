@@ -63,8 +63,8 @@ Any other argument: stop and ask. Do not guess.
 ## Phase 0 — Preflight (read-only)
 
 1. Check what is already in context before reading any file again.
-2. Verify `04_Wiki/` exists with `entities/`, `concepts/`, `syntheses/`, `dashboards/`, `index.md`. If it is missing or empty: stop and say so. (Nothing is logged: the run did not start.)
-3. Read once the three templates in `03_templates/` (`entity`, `concept`, `synthesis`) to learn the exact heading used for the Relations section. If a template is missing, report it and use `## Relations` as fallback.
+2. Verify `04_Wiki/` exists with `entities/`, `concepts/`, `syntheses/`, `sources/`, `dashboards/`, `index.md`. If `sources/` is missing, flag it as a setup finding (do not abort). If `04_Wiki/` is missing or empty: stop and say so.
+3. Read once the four templates in `03_templates/` (`entity`, `concept`, `synthesis`, `source`) to learn the exact heading used for the Relations section. If a template is missing, report it and use `## Relations` as fallback.
 4. Resolve and validate the scope from the argument (see Arguments).
 5. **Semantic baseline** (skipped for `full`, which checks all articles):
    - Log to read: root `log.md` for `standard`, the area `log.md` for `area:<slug>`.
@@ -82,13 +82,15 @@ Any other argument: stop and ask. Do not guess.
 | ID prefix | Check | Confidence |
 | :-- | :-- | :-- |
 | A1 | Frontmatter missing or unparseable | Confirmed |
-| A2 | `type` not in `entity \| concept \| synthesis`, or does not match the parent folder (`entities/`, `concepts/`, `syntheses/`) | Confirmed |
+| A2 | `type` not in `entity \| concept \| synthesis \| source`, or does not match the parent folder (`entities/`, `concepts/`, `syntheses/`, `sources/`) | Confirmed |
 | A3 | `areas:` missing or empty (**orphan**) | Confirmed |
 | A4 | `areas:` or `projects:` contains a slug that is not a valid area/project | Confirmed |
 | A5 | `created` / `updated` missing, not `YYYY-MM-DD`, or `updated` earlier than `created` | Confirmed |
 | A6 | `aliases:` missing or not a list; duplicated entries in any list | Confirmed |
-| A7 | Article stored outside `entities/`, `concepts/`, `syntheses/`, `dashboards/` (`04_Wiki/index.md` exempt) | Confirmed |
+| A7 | Article stored outside `entities/`, `concepts/`, `syntheses/`, `sources/`, `dashboards/` (`04_Wiki/index.md` exempt) | Confirmed |
 | A8 | `projects:` key missing or not a list (an empty list `[]` is valid) | Confirmed |
+| A9 | `type: source` missing `source_type` (or not in `article \| book \| video \| podcast \| talk`) or `status` not in `to-review \| consumed \| reference` | Confirmed |
+| A10 | `type: entity` missing `entity_type` (or not in `person \| tool \| vendor \| system \| organization`) | Confirmed |
 
 ### B. Links and citations
 | ID prefix | Check | Confidence |
@@ -102,17 +104,18 @@ Any other argument: stop and ask. Do not guess.
 | B7 | **Missing backlink**: A links to B, B has no link to A in its Relations section | Confirmed |
 | B8 | Article with wikilinks but no Relations section | Confirmed |
 | B9 | **Unresolved stub**: wikilink with no exact match and no normalized match. Rank by number of inbound references | Confirmed |
+| B10 | **Graph island (zero inbound wikilinks)**: article in `entities/`, `concepts/`, `syntheses/`, or `sources/` has `areas:` populated, but zero inbound `[[wikilinks]]` from any other Wiki article (excluding `index.md` and `dashboards/`) | Suspected |
 
 **Pending-move rule (B1 → B2)**: `/compile` writes citations to the final destination (with the Archive name) before it moves the Source, so an interrupted run leaves citations pointing at a file that does not exist yet. Before reporting a B1 whose target is in a `*-resources/` or `project-resources/` folder, take the target filename, strip a leading `meeting-` / `email-` and a trailing `-YYYY-MM-DD`, and look in `01_inputs/` for a file whose name, after removing a leading date (`YYYY-MM-DD-` or `YYYYMMDD-`) and a leading `meeting-` / `email-`, gives the same slug. If exactly one file matches, report **B2 (Suspected)** with the detail "pending move: run `/compile`" instead of B1. If none or several match, keep B1.
 
-### C. Dashboards and index
+### C. Dashboards and Index consistency
 | ID prefix | Check | Confidence |
-| :-- | :-- | :-- |
-| C1 | Article missing from the dashboard of an area in its `areas:` (or of a project in its `projects:`) | Confirmed |
-| C2 | Dashboard lists an article that does not exist or does not declare that area/project; or an area dashboard links a project dashboard whose project does not belong to that area | Confirmed |
-| C3 | Valid area without a dashboard in `04_Wiki/dashboards/` | Confirmed |
-| C4 | **Area** dashboard not linked from `04_Wiki/index.md` (project dashboards are NOT expected in the index) | Confirmed |
-| C5 | **Active project** without `04_Wiki/dashboards/[project-name].md`, or whose dashboard is not linked from the dashboard of its parent area (parent = the area folder containing `projects/[project-name]/`) | Confirmed |
+| :--- | :--- | :--- |
+| C1 | `04_Wiki/index.md` missing a link to an active area dashboard (`04_Wiki/dashboards/[area-name].md`), or linking to a non-existent/archived area or directly to a project dashboard | Confirmed |
+| C2 | Active area or active project missing its dashboard file `04_Wiki/dashboards/[name].md` | Confirmed |
+| C3 | Area dashboard missing a link to an active project dashboard belonging to that area, or linking to an archived/non-existent project | Confirmed |
+| C4 | Dashboard (`[area-name].md` or `[project-name].md`) missing an article whose frontmatter tags that area/project | Confirmed |
+| C5 | Dashboard listing a link to an article that no longer exists or no longer carries that area/project tag in frontmatter | Confirmed |
 
 ### D. Naming and duplicates
 | ID prefix | Check | Confidence |
@@ -127,6 +130,7 @@ Any other argument: stop and ask. Do not guess.
 | :-- | :-- | :-- |
 | E1 | Contradictory statements between articles. Report both statements with article links and a one-line explanation. Compare only articles that share an area, an alias, or a wikilink | Suspected |
 | E2 | Article contradicts a `DECISION:` in the area `MEMORY.md` | Suspected |
+| E3 | **Memory vs Wiki drift**: an area/project `MEMORY.md` contains multi-line biographical profiles of a person/vendor that should be promoted to `04_Wiki/entities/`, or uncompiled `FACT:`/`DECISION:` lines older than 14 days | Suspected |
 
 ### Not checked (always state it)
 - Resources folders mix curated files and compiled sources, so "source cited by no article" cannot be checked reliably.
@@ -175,7 +179,7 @@ Only these fix types exist. Anything else stays a proposal.
 | F4 | B1, B2 | Only if exactly one candidate exists: (a) the same filename exactly once elsewhere in the Vault, or (b) for a link to a renamed Source, exactly one file in a `*-resources/` or `project-resources/` folder named `meeting-<slug>-YYYY-MM-DD.md` or `email-<slug>-YYYY-MM-DD.md` whose slug matches the old name (after removing leading date and type word). Update the link to that relative path. Otherwise leave as proposal. **B2 (Suspected, pending move) is never auto-fixed**: the fix is `/compile` |
 | F5 | B3 | Rewrite the absolute path as a relative path, only if the target resolves |
 | F6 | B5 | Rewrite the wikilink to the exact article name |
-| F7 | A5, A6, A8 | Fix date format or remove duplicated list entries. Add an empty `aliases: []` or `projects: []` when the key is missing. Never invent dates or values |
+| F7 | A5, A6, A8, A9 | Fix date format or remove duplicated list entries. Add an empty `aliases: []` or `projects: []` when missing, or `status: consumed` when missing on `type: source`. Never invent dates, `source_type`, or `entity_type` values |
 | F8 | A3 | Add `areas:` to an article, **only** for rows explicitly approved by Francesco, with the area he confirmed |
 
 Rules:
